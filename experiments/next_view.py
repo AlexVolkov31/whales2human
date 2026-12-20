@@ -49,18 +49,20 @@ def read(path):
 LEDGER = "c8390504c47f13911dbff2ccbed4328e0d79ae7a0a780b981805d02fdcc94945"
 
 
-def successors(a, group):
+def successors(a, group, post):
     # Keep delays relative to each anchor. No global clock fit for successors.
-    if group[-1].start-a.start < 2*S:
+    clock = a.start + (sum(a.gaps) if post else 0)
+    window = (8 if post else 2)*S
+    if group[-1].start-clock < window:
         return "boundary", []
-    if any(z != a and abs(z.start-a.start) <= S//100 for z in group):
+    if any(z != a and min(abs(z.start-a.start), abs(z.start-clock)) <= S//100 for z in group):
         return "tie", []
-    after = [(z.start-a.start, z) for z in group if z.start > a.start]
-    if after[0][0] > 2*S:
+    after = [(z.start-clock, z) for z in group if z.start > clock]
+    if after[0][0] > window:
         return "", []
     if len(after) > 1 and after[1][0]-after[0][0] <= S//100:
         return "tie", []
-    return "", [item for item in after if item[0] <= 2*S]
+    return "", [item for item in after if item[0] <= window]
 
 
 def agrees(x, y, ms=50, gap=2):
@@ -70,9 +72,9 @@ def agrees(x, y, ms=50, gap=2):
     return len(a) == len(b) and all(abs(i-j) <= gap*(S//1000) for i, j in zip(a, b))
 
 
-def look(a, b, groups):
-    left, xs = successors(a, groups[a.rec])
-    right, ys = successors(b, groups[b.rec])
+def look(a, b, groups, post):
+    left, xs = successors(a, groups[a.rec], post)
+    right, ys = successors(b, groups[b.rec], post)
     if left or right:
         return left or right, None
     if not xs and not ys:
@@ -87,11 +89,11 @@ def look(a, b, groups):
     return "", (a, b, x, y, skip)
 
 
-def report(name, sample, groups, rows):
+def report(name, sample, groups, rows, post):
     by_pair, days = defaultdict(list), defaultdict(list)
     counts = Counter()
     for a, b in sample:
-        reason, trial = look(a, b, groups)
+        reason, trial = look(a, b, groups, post)
         if reason:
             counts[reason] += 1
             if rows:
@@ -128,6 +130,7 @@ def main():
     p.add_argument("dialogues", type=Path)
     p.add_argument("ledger", type=Path)
     p.add_argument("--rows", action="store_true")
+    p.add_argument("--after-end", action="store_true")
     args = p.parse_args()
     calls, groups, conflicts = read(args.dialogues)
     if sha256(args.ledger.read_bytes()).hexdigest() != LEDGER:
@@ -141,7 +144,7 @@ def main():
                 selected.append(pair)
     screened = [(a, b) for a, b in selected if not {a.row, b.row} & conflicts]
     for name, sample in [("single", selected), ("all", all_pairs), ("screened", screened)]:
-        report(name, sample, groups, args.rows)
+        report(name, sample, groups, args.rows, args.after_end)
 
 
 if __name__ == "__main__":
