@@ -93,6 +93,26 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Opening similarity
+
+Use the pinned S01 CSV from [Start with one file](#start-with-one-file).
+The [plan](shape-return-plan.md) defines the clock, credit screens, score
+and failure criteria. Tested with Python 3.12.10 and NumPy 2.5.5.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5
+.venv/bin/python -I experiments/shape_return.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect 68 trials, 47 wearer starts and equal-date Brier scores of
+0.2422660 and 0.2466309. The next two comparisons omit 2 March 2015 and
+ongoing calls separately. Each detail row gives three CSV row numbers
+(previous wearer B, incoming A, next), the binary outcome, similarity,
+both probabilities and whether A continued past freeze. Omit `--rows`
+for a summary. The replay uses published assignments without relabeling.
+See the [report](../theories/failed/shape-return.md) for limitations.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
