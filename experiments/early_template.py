@@ -26,7 +26,10 @@ def collect(path, pacific):
                 if not clan or clan == "#N/A":
                     flow["unassigned"] += 1
                     continue
-                assert r["date"].startswith(fold)
+                if not r["date"].startswith(fold):
+                    flow["conflicting_year"] += 1
+                    print("Conflicting year at CSV row", i)
+                    continue
             else:
                 fold, clan = r["REC"][2:6], "Dominica"
                 if fold not in TAGS:
