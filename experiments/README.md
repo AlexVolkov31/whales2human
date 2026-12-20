@@ -93,6 +93,29 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Paired credit ledger
+
+[Plan](role-ledger-plan.md) · [Report](../theories/failed/double-credit.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual relabeling.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+python3 -I experiments/role_ledger.py "$D/dialogues.csv" "$D/retagged.csv" --rows "$D/pairs.csv"
+```
+
+0 of 45 double credits became single. 97 of 251 pairs had a consistent single side.
+
+Compare the generated file to [the committed ledger](role-ledger.csv).
+For the optional earlier-trial check, locally reproduce the `--rows`
+outputs from [#23](https://github.com/AlexVolkov31/whales2human/blob/3fcbac4023515e97cfa9cfe7460284874125bcef/experiments/return_time.py)
+and [#47](https://github.com/AlexVolkov31/whales2human/blob/ea227782754562898142c1bcf656c97c8de011b0/experiments/shape_return.py)
+with their pinned S01 input, saving the text as `wait.txt` and `shape.txt`.
+Append `--audits wait.txt shape.txt` to the command above. Expect 0/83 and
+0/68 strict double-credit intersections, with 9 and 6 incomplete joins.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
