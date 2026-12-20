@@ -14,3 +14,5 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
