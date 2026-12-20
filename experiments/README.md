@@ -93,6 +93,31 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## New movement
+
+[Plan](new-movement-plan.md) · [Report](../theories/current/new-movement.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual relabeling. Before running, download the 12 processed files under S06 in [inputs.sha256](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/inputs.sha256) and sw16_103aprh10.mat from [Jacobs et al., Mendeley Data v2](https://data.mendeley.com/datasets/msvscjgtfp/2). Set the shell variable S06 to their directory outside the clone.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+curl -fLsS https://raw.githubusercontent.com/AlexVolkov31/whales2human/908d0ed8c172bcd2eefecf49bd016a72df89a7f2/experiments/role-ledger.csv -o "$D/pairs.csv"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+"$D/env/bin/python" -I experiments/new_movement.py "$D/dialogues.csv" "$D/retagged.csv" "$S06" "$D/pairs.csv" --rows
+"$D/env/bin/python" -I experiments/new_movement.py "$D/dialogues.csv" "$D/retagged.csv" "$S06" "$D/pairs.csv" --rows --transfer-only
+```
+
+No new dive in 30 windows. One sustained turn in 20 fast vs zero in 20 matched slow windows.
+
+Expect 30 and 249 eligible primary rows, 5 and 14 in the paired
+diagnostic and one per outcome on the transfer. The columns identify
+sample, outcome, CSV row (S01 or retagged for transfer), deployment,
+fast flag, outcome bit and matched slow row. Row numbers include headers.
+Replay does not relabel sources. Confirm CC BY 4.0 attribution for S06.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

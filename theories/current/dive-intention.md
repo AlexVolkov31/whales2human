@@ -4,6 +4,8 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+[Related test](../current/new-movement.md) · No new dive in 30 windows. One sustained turn in 20 fast vs zero in 20 matched slow windows. Inconclusive. Seek new paired observations before motion begins.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
