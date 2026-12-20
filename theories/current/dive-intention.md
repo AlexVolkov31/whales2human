@@ -4,6 +4,8 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
