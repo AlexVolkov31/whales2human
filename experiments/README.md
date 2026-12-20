@@ -118,6 +118,28 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Movement toward a caller
+
+[Plan](listener-level-plan.md) · [Report](../theories/failed/listener-level.md) · [Table](listener-level-windows.csv) · [Additional check](listener-level-direction.md) · [Credit](../SOURCES.md#use-log)
+
+Download the seven processed prh10 MAT files for sw14_119a/b and sw15_078a/b/c and sw15_090a/b from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2). Check the S06 entries in experiments/inputs.sha256. Set S06 to that directory outside the repository.
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/AlexVolkov31/whales2human/908d0ed8c172bcd2eefecf49bd016a72df89a7f2/experiments/role-ledger.csv -o "$D/pairs.csv"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+"$D/env/bin/python" -I experiments/listener_level.py "$D/dialogues.csv" "$D/pairs.csv" "$S06" --rows
+```
+
+Mean absolute error rose from 0.167 m to 0.458 m across ten windows. No wins and one tie.
+
+Rows identify the date code, candidate caller and listener S01 rows, baseline and adjusted absolute errors in metres, previous steadiness, new movement toward the initial depth, residual sign and shifted errors. NA means the earlier window lacked separation. The small table rounds errors to six decimals.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root

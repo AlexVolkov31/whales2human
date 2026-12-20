@@ -6,6 +6,8 @@
 
 [F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
 
+[Related test](../failed/listener-level.md) · Mean absolute error rose from 0.167 m to 0.458 m across ten windows. No wins and one tie. Failed for this size and horizon on three dates.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
