@@ -1,0 +1,16 @@
+sample,date_code,candidates,pairs,extra_2s,control_2s,extra_4s,control_4s,clock_before,clock_tie,clock_after,prior_history
+development,106a,1,0,0,0,0,0,0,0,0,0
+development,114b,0,0,0,0,0,0,0,0,0,0
+development,119a,0,0,0,0,0,0,0,0,0,0
+development,078a,2,0,0,0,0,0,0,0,1,0
+development,085a,3,0,0,0,0,0,0,0,0,0
+development,090a,0,0,0,0,0,0,0,0,0,0
+later,091b,0,0,0,0,0,0,0,0,0,0
+later,097a,0,0,0,0,0,0,0,0,0,0
+later,100b,1,0,0,0,0,0,0,0,1,1
+later,115b,1,1,1,0,1,1,0,0,1,1
+later,133b,1,0,0,0,0,0,0,0,0,0
+later,134a,0,0,0,0,0,0,0,0,0,0
+proxy,20180520,5,1,1,0,1,0,0,0,2,2
+proxy,20180523,2,0,0,0,0,0,0,0,1,0
+proxy,20230708,29,6,0,0,0,0,1,0,0,1

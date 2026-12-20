@@ -118,6 +118,27 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Ornament timing on other days
+
+[Plan](ornament-clock-plan.md) · [Report](../theories/current/ornament-clock.md) · [Table](ornament-clock-counts.csv) · [Additional check](ornament-clock-check.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. Set S04 to the directory of the 27 original XLS files from [Gubnitsky et al.](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K) listed in experiments/inputs.sha256. Set S05 to the path of the original [Haifa birth CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn/view). Keep both outside the repository. The script validates all input hashes. No manual relabelling.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/ornaments.p -o "$D/ornaments.p"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install xlrd==2.0.2
+"$D/env/bin/python" -I experiments/ornament_clock.py "$D/dialogues.csv" "$D/ornaments.p" "$S04" "$S05" --rows
+"$D/env/bin/python" -I experiments/ornament_clock.py "$D/dialogues.csv" "$D/ornaments.p" "$S04" "$S05" --rows --labels-only
+```
+
+One qualifying S01 pair across 12 other dates. On three eligible onsets, mean error was 285 ms from the base vs 345 ms from the extra click.
+
+The counts table keeps each date code separate. Pair rows show group, date code, treated and control triples, two- and four-second hit bits and disjoint retention. Clock rows show group, date, triple, order and absolute errors (base, extra, rotated, previous interval) in 100 ns ticks. The audit uses zero as a dummy previous row. NA indicates missing prior history. Unpaired lines include early starts. CSV and sheet rows include headers.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root

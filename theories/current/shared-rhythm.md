@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[Related test](../current/ornament-clock.md) · One qualifying S01 pair across 12 other dates. On three eligible onsets, mean error was 285 ms from the base vs 345 ms from the extra click. Insufficient coverage for a handover claim. A separate non-repeat case began 139.74 ms early.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
