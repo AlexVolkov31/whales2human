@@ -20,3 +20,5 @@ A [two-buoy test](array-pace.md) on longer sonar trains found little verified co
 The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a single minute and no qualifying pair on either reserved date. The social question remains open.
 
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
+
+The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
