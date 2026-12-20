@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[Related test](../current/next-view.md) · Of 23 scored anchors, 20 agreed on timing and 13 on timing, count and gaps. Rotation gave zero strict matches. Primary coverage insufficient. Inspect the two boundary examples on synchronized audio.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.

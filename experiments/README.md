@@ -118,6 +118,25 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Next series across tags
+
+[Plan](next-view-plan.md) · [Report](../theories/current/next-view.md) · [Table](next-view-comparisons.csv) · [Additional check](next-view-extension.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/AlexVolkov31/whales2human/908d0ed8c172bcd2eefecf49bd016a72df89a7f2/experiments/role-ledger.csv -o "$D/pairs.csv"
+python3 -I experiments/next_view.py "$D/dialogues.csv" "$D/pairs.csv" --rows
+python3 -I experiments/next_view.py "$D/dialogues.csv" "$D/pairs.csv" --rows --after-end
+```
+
+Of 23 scored anchors, 20 agreed on timing and 13 on timing, count and gaps. Rotation gave zero strict matches.
+
+Use the published LF copy of the T-66 ledger. Start and end clocks are separate analyses. In row logs, each sample and anchor pair has an exclusion reason or a score. Scores give each next row and delay in 100 ns ticks, later counterpart row, strict, timing, relaxed, rotated, skip and one-side bits. Zero marks a missing locator. The table omits raw delays. The all and screened samples overlap the single-side sample.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
