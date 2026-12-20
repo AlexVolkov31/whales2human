@@ -6,6 +6,8 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 ## Proposed test
 
+An [exploratory return-time test](../failed/return-time.md) added the incoming first gap to the wearer's history and local activity. It missed its target on reused dates. The earlier joint-change forecast below still needs independent encounters.
+
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
 2. Freeze the [form definitions](../../discoveries/paired-starts.md#how-often-did-both-change) and the prediction time. Use the earlier calls and, at most, the first click of the first new call. Keep the second caller's return hidden.
 3. Forecast the next positive return from that caller's own last interval and recent trend. Compare a model that also knows the first caller's pace and pause. Specify a baseline for shared changes in activity.

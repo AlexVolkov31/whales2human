@@ -93,6 +93,26 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Wearer return time
+
+Use the S01 download from [Start with one file](#start-with-one-file).
+From the repository root with Python 3.12.10 and NumPy 2.5.5 as tested, run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5
+.venv/bin/python -I experiments/return_time.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+The [plan](return-time-plan.md) specifies the comparison. The script checks
+the original file hash, reconstructs eligibility and prints every scored
+return with its previous two wearer rows, incoming row, target row, wait
+and both signed errors (prediction minus observed, ms). Omit `--rows` for
+the summary. Expect 83 returns and equal-date absolute errors of 1207.495
+and 1219.785 ms. The [report](../theories/failed/return-time.md) covers
+exclusions, rotations, the largest date and a post hoc timing check. The
+replay takes the source annotations as given. No manual relabeling.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
