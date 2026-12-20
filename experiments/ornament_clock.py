@@ -195,6 +195,7 @@ def influence(values):
 
 
 def report(label, days, bins, detail):
+    tests, periods = [], []
     clean, results, deltas = set(), [], {}
     clocks, tempo = {}, {}
     for d in days:
