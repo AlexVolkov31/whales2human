@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @AlexVolkov31 · [PR #111](https://github.com/DenisSergeevitch/whales2human/pull/111) | [T-111 · Choosing a recipient](theories/failed/two-recipients.md) | [S01](#s01-dominica-dialogues), [T-66 derived ledger](#t-66-derived-ledger) · Three-role choices by prefix timing and recency. Other views screen disputed credits. T-66 neither-side anchors are a separate diagnostic. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
 | 2026-12-20 | @vezmenov · [#29](https://github.com/DenisSergeevitch/whales2human/pull/29) | [T02](theories/current/array-pace.md) | Reuse the [S09](#s09-whalesonic) archive from F01. Select six dates, extract four-channel pulses on two buoys, match by delays and forecast gaps. |
@@ -83,6 +84,19 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## T-66 derived ledger
+
+AlexVolkov31 with OpenAI Codex (2026), [paired row references](https://raw.githubusercontent.com/AlexVolkov31/whales2human/908d0ed8c172bcd2eefecf49bd016a72df89a7f2/experiments/role-ledger.csv)
+from [PR #66](https://github.com/DenisSergeevitch/whales2human/pull/66), revision 908d0ed.
+SHA-256 `c8390504c47f13911dbff2ccbed4328e0d79ae7a0a780b981805d02fdcc94945`.
+Derived from [S01](#s01-dominica-dialogues) and the overlapping
+[reannotation](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+by Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant,
+[Bioacoustics (2026)](https://doi.org/10.1080/09524622.2026.2684665).
+Field recordings by the Dominica Sperm Whale Project. The upstream
+license and README differ. Separate table terms are unclear. This
+test uses the derived crosswalk and does not bundle original tables.
 
 ## Adding credit
 
