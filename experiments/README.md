@@ -118,6 +118,27 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Patterns at click four
+
+[Plan](early-template-plan.md) · [Report](../theories/current/early-template.md) · [Table](early-template-groups.csv) · [Additional check](early-template-challenge.md) · [Year conflict](early-template-source-note.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS "https://osf.io/download/9hwmj/?version=2" -o "$D/pacific.csv"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.4.6
+"$D/env/bin/python" -I experiments/early_template.py "$D/dialogues.csv" "$D/pacific.csv" --rows
+"$D/env/bin/python" -I experiments/early_template.py "$D/dialogues.csv" "$D/pacific.csv" --rows --challenge
+```
+
+Joint hits for shape vs span were 1,729 vs 1,482 of 2,450 in Dominica and 8,005 vs 6,810 of 19,482 in the Pacific.
+
+Pass --challenge for near-copy exclusion and the compressed comparison. Alternative means rotated on the main pass, compressed on the challenge. Each line identifies archive, fold, CSV row, W04 gate class, actual count and next gap, then count and gap votes for shape, span and alternative, three joint bits and two count-only bits. Gaps are in 100 ns ticks. A zero means stop. The summary CSV includes totals for actual continuations.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
