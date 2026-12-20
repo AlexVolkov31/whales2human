@@ -118,6 +118,23 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## A repeated opening
+
+[Plan](repeat-summons-plan.md) · [Report](../theories/current/repeat-summons.md) · [Table](repeat-summons-pairs.csv) · [Additional check](repeat-summons-challenge.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+python3 -I experiments/repeat_summons.py "$D/dialogues.csv" --rows
+```
+
+Prompt next wearer starts followed 4/19 repeated openings and 2/19 matched singles.
+
+Each row log gives tag, previous wearer, earlier repeat or zero, cue and next mark, two-second hit and rotated bit, matched control cue or zero, disjoint retention, intervening count capped at two and activity control or zero. The table lists primary pairs with hit bits at both horizons.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
