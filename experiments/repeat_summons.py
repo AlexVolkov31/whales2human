@@ -1,6 +1,6 @@
 """Does repetition by the same marked role predict prompt reentry?"""
 from itertools import accumulate
-from math import log
+from math import comb, log
 import argparse
 import csv
 from collections import Counter, defaultdict
@@ -91,6 +91,7 @@ class Probe:
     span: int
     history: bool
     hit: int
+    activity: int
 
 
 def candidates(rows, bad, flow):
@@ -116,16 +117,19 @@ def candidates(rows, bad, flow):
             flow["repeat" if x else "single"] += 1
             links = p.row, x.row if x else 0, a.row, b.row
             yield Probe(a.row, links, a.fifth-p.start, a.fifth-a.start,
-                        p.split(), int(b.wearer and b.start-a.fifth <= 2*S))
+                        p.split(), int(b.wearer and b.start-a.fifth <= 2*S),
+                        min(2, i-prev-1))
 
 
-def match(events):
+def match(events, activity=False):
     singles = [z for z in events if not z.links[1]]
     for x in events:
         if not x.links[1]:
             continue
         ranked = []
         for y in singles:
+            if activity and x.activity != y.activity:
+                continue
             if (x.history == y.history and 2*max(x.age, y.age) <= 3*min(x.age, y.age)
                     and 4*max(x.span, y.span) <= 5*min(x.span, y.span)):
                 cost = abs(log(x.age/y.age))+abs(log(x.span/y.span))
@@ -148,10 +152,12 @@ def main():
         if rows[0].tag in TAGS:
             probes[rows[0].tag].extend(candidates(rows, bad, flow))
     print(dict(flow))
-    gains, null = {}, []
+    gains, null, all_pairs = {}, [], []
     for tag in TAGS:
         events = sorted(probes[tag], key=lambda x: (calls[x.row].start, x.row))
         pairs = dict(match(events))
+        strict = dict(match(events, True))
+        all_pairs.extend(pairs.items())
         shift = {x: y.hit for x, y in zip(events, events[1:]+events[:1])}
         clean = {}
         for x, y in pairs.items():
@@ -161,15 +167,26 @@ def main():
                 used.update(linked)
         def totals(m):
             return len(m), sum(x.hit for x in m), sum(y.hit for y in m.values())
-        print(tag, "trials", len(events), "pairs", totals(pairs), "disjoint", totals(clean))
+        print(tag, "trials", len(events), "pairs", totals(pairs), "disjoint", totals(clean),
+              "activity", totals(strict))
         if pairs:
             gains[tag] = mean(x.hit-y.hit for x, y in pairs.items())
             null.append(mean(shift[x]-shift[y] for x, y in pairs.items()))
         if args.rows:
             for x in events:
                 print("row", tag, *x.links, x.hit, shift[x], pairs[x].row if x in pairs else 0,
-                      int(x in clean), sep=",")
+                      int(x in clean), x.activity, strict[x].row if x in strict else 0, sep=",")
     summary(gains, null)
+    for seconds in [1, 2, 4]:
+        def prompt(x):
+            b = calls[x.links[-1]]
+            return int(b.wearer and b.start-calls[x.row].fifth <= seconds*S)
+        hits = [(prompt(x), prompt(y)) for x, y in all_pairs]
+        wins, losses = hits.count((1, 0)), hits.count((0, 1))
+        n = wins+losses
+        tail = sum(comb(n, j) for j in range(min(wins, losses)+1))/2**n
+        print(seconds, "s", *map(sum, zip(*hits)), "wins losses", wins, losses,
+              "two-sided sign reference", min(1, 2*tail))
 
 
 if __name__ == "__main__":
