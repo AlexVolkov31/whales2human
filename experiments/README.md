@@ -118,6 +118,23 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Overlap and repetition
+
+[Plan](overlap-return-plan.md) · [Report](../theories/failed/overlap-return.md) · [Table](overlap-pairs.csv) · [Additional check](overlap-return-check.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+python3 -I experiments/overlap_return.py "$D/dialogues.csv" --rows
+```
+
+Overlap 11/15 vs later entry 9/15. With shared rows removed within pairs, 6/8 vs 6/8.
+
+Rows identify P (previous wearer), A (current wearer), B (other onset) and C (next wearer). The CSV gives all paired rows and both repeat outcomes. Separate removes shared rows within a pair. Disjoint also prevents use across kept pairs. The row log gives tag, P, A, B, C, B start minus A end in 100 ns ticks, prior repetition, absence of intervening starts, observed and rotated repetition, then paired control A or zero.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
