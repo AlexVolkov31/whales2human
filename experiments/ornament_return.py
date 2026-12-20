@@ -158,25 +158,50 @@ def extract(rows, direct, bad, yes, flow, audit):
                 yield trial
 
 
+def options_for(x, controls, lag):
+    for y in controls:
+        if (x.cue.role != y.cue.role or x.intervening != y.intervening
+                or len(x.base.gaps) != len(y.base.gaps) or set(x.rows).intersection(y.rows)
+                or not S//100 < y.delay(lag) <= 8*S):
+            continue
+        f, g = x.span, y.span
+        u, v = x.cue.start-x.base.start, y.cue.start-y.base.start
+        if 4*max(f, g) <= 5*min(f, g) and max(u, v) <= 2*min(u, v):
+            yield abs(log(f/g))+abs(log(u/v)), y.cue.row, y
+
+
 def matched(events):
     controls = [x for x in events if not x.lag]
     for x in events:
         if not x.lag:
             continue
-        options = []
-        for y in controls:
-            if (x.cue.role != y.cue.role or x.intervening != y.intervening
-                    or len(x.base.gaps) != len(y.base.gaps) or set(x.rows).intersection(y.rows)
-                    or not S//100 < y.delay(x.lag) <= 8*S):
-                continue
-            f, g = x.span, y.span
-            u, v = x.cue.start-x.base.start, y.cue.start-y.base.start
-            if 4*max(f, g) <= 5*min(f, g) and max(u, v) <= 2*min(u, v):
-                options.append((abs(log(f/g))+abs(log(u/v)), y.cue.row, y))
+        options = list(options_for(x, controls, x.lag))
         if options:
             y = min(options)[2]
             controls.remove(y)
             yield x, y
+
+
+def challenge(events, pairs, detail):
+    plain = [x for x in events if not x.lag]
+    for local in (False, True):
+        for base in (False, True):
+            scores, distinct, gained = [], set(), 0
+            for x in pairs:
+                lag = 0 if base else x.lag
+                peers = [y for _, _, y in options_for(x, plain, lag)
+                         if not local or x.cue.rec == y.cue.rec]
+                if not peers or not S//100 < x.delay(lag) <= 8*S:
+                    continue
+                scores.append((x.hit(lag, 2, False), mean(y.hit(lag, 2, False) for y in peers)))
+                distinct.update(y.cue.row for y in peers)
+                gained += int(any(y.delay(x.lag) <= S//100 for y in peers))
+                if detail:
+                    print("peer", int(local), int(base), x.cue.row,
+                          *(f"{y.cue.row}:{y.hit(lag, 2, False)}" for y in peers), sep=",")
+            print("challenge", events[0].cue.tag, "local", local, "base", base,
+                  "cases", len(scores), "observed/expected", *map(sum, zip(*scores)),
+                  "unique", len(distinct), "gained", gained)
 
 
 def report(groups, bad, yes, direct, detail):
@@ -197,6 +222,8 @@ def report(groups, bad, yes, direct, detail):
     for tag in TAGS:
         events = sorted(bins[tag], key=lambda x: (x.cue.start, x.cue.row))
         pairs = dict(matched(events))
+        if pairs and not direct:
+            challenge(events, pairs, detail)
         for x in events:
             if not x.lag:
                 continue
