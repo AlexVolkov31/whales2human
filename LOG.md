@@ -9,7 +9,7 @@
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
 | T01 | [Dive intentions](theories/current/dive-intention.md) | A new encounter with two identifiable whales and movement recorded before the cue | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
-| T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | Test a new, independently assigned pair with synchronized motion after the [return-time test](theories/failed/return-time.md) | Owner pending · PR pending · [other work](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
+| T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | Test a new, independently assigned pair with synchronized motion after the [return-time test](theories/failed/return-time.md) | @AlexVolkov31 · [PR #23](https://github.com/DenisSergeevitch/whales2human/pull/23) · [other work](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
@@ -38,4 +38,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
-| 2026-12-20 | [T02 return time](theories/failed/return-time.md) | Owner pending | PR pending | Does a longer first gap predict a later wearer start? | 83 returns on six dates. History MAE 1207.5 ms, with gap 1219.8 ms. | Failed the 50 ms gain rule. Seek new paired tags with movement. | [S01](SOURCES.md#s01-dominica-dialogues) |
+| 2026-12-20 | [T02 return time](theories/failed/return-time.md) | @AlexVolkov31 | [PR #23](https://github.com/DenisSergeevitch/whales2human/pull/23) | Does a longer first gap predict a later wearer start? | 83 returns on six dates. History MAE 1207.5 ms, with gap 1219.8 ms. | Failed the 50 ms gain rule. Seek new paired tags with movement. | [S01](SOURCES.md#s01-dominica-dialogues) |

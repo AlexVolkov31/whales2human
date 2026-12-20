@@ -40,7 +40,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
-*Reviewed 2026-12-20 · PR pending. The [T02 return-time test](theories/failed/return-time.md) leaves all four discoveries unchanged.*
+*Reviewed 2026-12-20 · [PR #23](https://github.com/DenisSergeevitch/whales2human/pull/23). The [T02 return-time test](theories/failed/return-time.md) leaves all four discoveries unchanged.*
 
 ## How to join the research
 
