@@ -66,14 +66,16 @@ def hits(guess, truth):
     return int(n == m and 20*max(x, y) <= 23*min(x, y))
 
 
-def score(rows, flow):
+def score(rows, flow, challenge):
     raw = np.array([r[2:5] for r in rows], dtype=np.int64)
     shape = np.log(raw.astype(float))
     span = np.log(raw.sum(axis=1).astype(float))
+    early = np.log((raw[:, 0]+raw[:, 1])/2)
     folds = np.array([r[1] for r in rows])
     outcomes = [r[5:] for r in rows]
     for j, (i, fold, *_) in enumerate(rows):
-        train = np.flatnonzero((folds != fold) & np.any(raw != raw[j], axis=1))
+        epsilon = S//500 if challenge else 0
+        train = np.flatnonzero((folds != fold) & np.any(abs(raw-raw[j]) > epsilon, axis=1))
         if len(train) < K:
             flow["few"] += 1
             continue
@@ -81,8 +83,11 @@ def score(rows, flow):
         # Stable sort breaks exact distance ties by CSV row, including span ties.
         near = np.argsort(np.sum(diff*diff, axis=1), kind="stable")[:K]
         coarse = np.argsort(abs(span[train]-span[j]), kind="stable")[:K]
-        votes = [vote(train[k], outcomes)
-                 for k in [near, coarse, (near+1) % len(train)]]
+        third = (near+1) % len(train)
+        if challenge:
+            reduced = 2*(early[train]-early[j])**2 + diff[:, 2]**2
+            third = np.argsort(reduced, kind="stable")[:K]
+        votes = [vote(train[k], outcomes) for k in [near, coarse, third]]
         truth = outcomes[j]
         joint = tuple(hits(v, truth) for v in votes)
         counts = tuple(int(v[0] == truth[0]) for v in votes[:2])
@@ -90,17 +95,18 @@ def score(rows, flow):
         yield fold, i, truth, votes, joint+counts+(int(truth[0] > 4),)
 
 
-def run(path, pacific, detail):
+def run(path, pacific, detail, challenge):
     pools, flow = collect(path, pacific)
     label = "S02" if pacific else "S01"
     groups = defaultdict(list)
     for (_, gate), rows in pools.items():
-        for fold, i, truth, votes, scores in score(rows, flow):
+        for fold, i, truth, votes, scores in score(rows, flow, challenge):
             groups[fold].append(scores)
             if detail:
                 print("row", label, fold, i, gate, *truth,
                       *(v for pair in votes for v in pair), *scores[:5], sep=",")
-    print(label, dict(flow), "shape span rotated countShape countSpan continue")
+    alt = "compressed" if challenge else "rotated"
+    print(label, dict(flow), "shape span", alt, "countShape countSpan continue")
     diffs, decoys, all_rows = {}, [], []
     for fold, v in sorted(groups.items()):
         sums = [sum(t) for t in zip(*v)]
@@ -112,8 +118,20 @@ def run(path, pacific, detail):
         drops = {k: mean(x for j, x in diffs.items() if j != k) for k in diffs}
         print(label, "total", len(all_rows), *map(sum, zip(*all_rows)))
         print(label, "continuing", *map(sum, zip(*(v for v in all_rows if v[-1]))))
-        print(label, "gain", mean(diffs.values()), "vs decoy", mean(decoys),
+        print(label, "gain", mean(diffs.values()), "vs", alt, mean(decoys),
               "drop range", min(drops.values()), max(drops.values()))
+    if challenge:
+        for label2 in ["all", "continuing", "stops"]:
+            for other in [1, 2]:
+                gains = []
+                for v in groups.values():
+                    use = [r for r in v if label2 == "all" or r[-1] == (label2 == "continuing")]
+                    if use:
+                        gains.append(mean(r[0]-r[other] for r in use))
+                if len(gains) > 1:
+                    leave = [(sum(gains)-x)/(len(gains)-1) for x in gains]
+                    print(label, label2, "vs", ["", "span", alt][other], len(gains),
+                          mean(gains), min(leave), max(leave))
 
 
 if __name__ == "__main__":
@@ -121,6 +139,7 @@ if __name__ == "__main__":
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("pacific", type=Path)
     parser.add_argument("--rows", action="store_true")
+    parser.add_argument("--challenge", action="store_true")
     args = parser.parse_args()
-    run(args.dialogues, False, args.rows)
-    run(args.pacific, True, args.rows)
+    run(args.dialogues, False, args.rows, args.challenge)
+    run(args.pacific, True, args.rows, args.challenge)
