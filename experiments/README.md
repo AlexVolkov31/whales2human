@@ -118,6 +118,24 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Ornament on a repeat
+
+[Plan](ornament-return-plan.md) · [Report](../theories/current/ornament-return.md) · [Table](ornament-return-pairs.csv) · [Additional check](ornament-return-check.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual assignments.
+CSV locators include headers.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/ornaments.p -o "$D/ornaments.p"
+python3 -I experiments/ornament_return.py "$D/dialogues.csv" "$D/ornaments.p" --rows
+```
+
+No eligible flagged repeat among 46 direct probes. Broader test 5/5 vs 2/5 other-role starts within two seconds on one date.
+
+Row one is the CSV header. Audit rows give base, cue, next row, flag, wearer hits at two and four seconds from click five and early entry. Pair rows give sample, tag, both triples, disjoint retention and flagged vs plain hits at two then four seconds. Unmatched rows give the flagged triple. Peer rows give same-REC and base-clock switches, flagged row and control:hit entries.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root

@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[Related test](../current/ornament-return.md) · No eligible flagged repeat among 46 direct probes. Broader test 5/5 vs 2/5 other-role starts within two seconds on one date. Insufficient coverage. The prior paired lead in #110 did not involve an ornament.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
