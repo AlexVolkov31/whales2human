@@ -112,7 +112,9 @@ def measure(a, b, data, shift=0):
     direction = 1 if target > start else -1
     cue = base+direction*max(0, min(.5, direction*(target-base)))
     new = abs(start-prev) < .5 and direction*(later-start) >= .5
-    return abs(base-later), abs(cue-later), int(abs(start-prev) < .5), int(new)
+    residual = direction*(later-base)
+    return (abs(base-later), abs(cue-later), int(abs(start-prev) < .5), int(new),
+            int(residual > 0)-int(residual < 0))
 
 
 def main():
@@ -168,7 +170,8 @@ def main():
         gain[d] = mean(gains)
         common.extend((x[0]-x[1], y[0]-y[1]) for x, y in rows if y)
         print(d, len(rows), "mean errors", *map(mean, list(zip(*main_rows))[:2]),
-              "prior steady / toward", sum(x[2] for x in main_rows), sum(x[3] for x in main_rows))
+              "prior steady / toward", sum(x[2] for x in main_rows), sum(x[3] for x in main_rows),
+              "residual signs", dict(Counter(x[4] for x in main_rows)))
     if gain:
         print("date gains", gain, "mean", mean(gain.values()))
     if len(gain) > 1:
