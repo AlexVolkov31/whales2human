@@ -131,7 +131,7 @@ def main():
         if group[0].tag in TAGS:
             by_tag[group[0].tag].extend(screen(group, conflicts, counts))
     print("Flow", dict(counts))
-    gains, shifted, used = {}, [], set()
+    gains, shifted, used, taken = {}, [], set(), set()
     for tag in TAGS:
         xs = sorted(by_tag[tag], key=lambda x: (x.a.start, x.a.row))
         pairs = dict(compare(xs))
@@ -141,10 +141,18 @@ def main():
         used.update(x.c.row for x in xs)
         raw = [[x.score() for x in xs if (x.delta < 0) == flag] for flag in (True, False)]
         active = [(x, y) for x, y in pairs.items() if x.isolated and y.isolated]
+        separate = [(x, y) for x, y in pairs.items() if set(x.rows).isdisjoint(y.rows)]
+        unique = []
+        for x, y in separate:
+            rows = set(x.rows+y.rows)
+            if taken.isdisjoint(rows):
+                unique.append((x, y))
+                taken.update(rows)
         def totals(items):
             return len(items), sum(x.score() for x, y in items), sum(y.score() for x, y in items)
         print(tag, "raw", [(sum(v), len(v)) for v in raw], "pairs", totals(pairs.items()),
-              "no intervening start", totals(active))
+              "no intervening start", totals(active), "separate", totals(separate),
+              "disjoint", totals(unique))
         if pairs:
             gains[tag] = mean(x.score()-y.score() for x, y in pairs.items())
             shifted.append(mean(rotate[x]-rotate[y] for x, y in pairs.items()))
