@@ -121,7 +121,7 @@ class Trial:
 
     @property
     def rows(self):
-        return self.base.row, self.cue.row, self.target.row
+        return self.base.row if self.base else 0, self.cue.row, self.target.row
 
     def delay(self, shift):
         return self.target.start-self.cue.start-self.span-shift
@@ -155,7 +155,7 @@ def matched(events):
             yield x, y
 
 
-def eligible(rows, banned, flags, known, flow):
+def eligible(rows, banned, flags, known, audit):
     bad = banned | screen(rows)
     past, last_end = {}, -10**18
     for i, (a, b) in enumerate(zip(rows, rows[1:])):
@@ -163,6 +163,16 @@ def eligible(rows, banned, flags, known, flow):
         last_end = max(last_end, a.end)
         k = past.get(a.role)
         past[a.role] = i
+        if audit:
+            if a.row not in flags or active or not a.gaps or bad.intersection((a.row, b.row)):
+                continue
+            history = [z for z in rows[:i] if z.role == b.role and a.start-z.start <= 30*S]
+            pace = None
+            if len(history) >= 2:
+                u, v = history[-2:]
+                pace = 2*v.start-u.start-(a.end-a.gaps[-1])
+            yield Trial(None, a, b, False, sum(a.gaps[:-1]), a.gaps[-1]), pace
+            continue
         if k is None or active:
             continue
         p = rows[k]
@@ -182,8 +192,6 @@ def eligible(rows, banned, flags, known, flow):
         if len(history) >= 2:
             u, v = history[-2:]
             pace = 2*v.start-u.start-(a.start+trial.span)
-        if extra:
-            flow["extra"] += 1
         yield trial, pace
 
 
@@ -207,7 +215,7 @@ def report(label, days, bins, detail):
             a = x.cue
             if (x.lag and x.target.role != a.role and S//100 < x.delay(0) <= 2*S):
                 onsets.append((x, pace))
-            if not x.lag or (S//100 < x.delay(x.lag) <= 8*S):
+            if x.base and (not x.lag or S//100 < x.delay(x.lag) <= 8*S):
                 if x.delay(x.lag) > S//100:
                     matched_by[d if d in DEV+LATER else a.rec].append(x)
         for group in matched_by.values():
@@ -225,7 +233,7 @@ def report(label, days, bins, detail):
                     print("pair", label, d, *x.rows, *y.rows, *hits, keep, sep=",")
         if pairs:
             deltas[d] = mean(a-b for a, b, _, _ in pairs)
-        if detail:
+        if detail and label != "audit":
             for x, _ in items:
                 if x.lag and x not in seen:
                     print("unpaired", label, d, *x.rows, sep=",")
@@ -253,7 +261,7 @@ def report(label, days, bins, detail):
         print(d, "extra", sum(x.lag > 0 for x, _ in items), "pairs", len(pairs),
               *map(sum, zip(*pairs)), "order", dict(Counter(f[-1] for f in forecast)),
               "own", len(own))
-    for k in [0, 2]:
+    for k in ([] if label == "audit" else [0, 2]):
         diffs = Counter(r[k]-r[k+1] for r in results)
         n = diffs[1]+diffs[-1]
         sign = min(1, 2*sum(comb(n, j) for j in range(min(diffs[1], diffs[-1])+1))/2**n)
@@ -261,8 +269,9 @@ def report(label, days, bins, detail):
               sum(r[k+1] for r in results), "discordances", n, "p", sign if n else "NA",
               "disjoint", sum(r[-1] for r in results),
               *[sum(r[j]*r[-1] for r in results) for j in [k, k+1]])
-    print(label, "paired differences", deltas)
-    influence(deltas)
+    if label != "audit":
+        print(label, "paired differences", deltas)
+        influence(deltas)
     for title, subset in [("all", tests), ("after", [z for z in tests if z[-1] == "after"])]:
         print(label, title, len(subset), "mean absolute ms, base extra rotated",
               *[mean(v[j] for v in subset)/10000 for j in range(3) if subset])
@@ -279,6 +288,7 @@ def main():
     for key in ["s01", "ornaments", "may", "birth"]:
         p.add_argument(key, type=Path)
     p.add_argument("--rows", action="store_true")
+    p.add_argument("--labels-only", action="store_true")
     args = p.parse_args()
     flags = labels(args.ornaments)
     groups, bins = defaultdict(list), defaultdict(list)
@@ -293,12 +303,14 @@ def main():
                  and all(abs(x-y) < S//500 for x, y in zip(a.gaps, b.gaps))}
     days = DEV+LATER
     external = ["20180520", "20180523", "20230708"]
-    fl = Counter()
     for (tag, rec), rows in groups.items():
-        if tag not in days+external:
+        if tag not in days+external or (args.labels_only and tag in external):
             continue
         rows.sort(key=lambda c: (c.start, c.row))
-        bins[tag].extend(eligible(rows, conflicts, flags, tag in days, fl))
+        bins[tag].extend(eligible(rows, conflicts, flags, tag in days, args.labels_only))
+    if args.labels_only:
+        report("audit", days, bins, args.rows)
+        return
     for name, subset in [("development", DEV), ("later", LATER), ("proxy", external)]:
         print(name, "input", sum(len(v) for (d, _), v in groups.items() if d in subset))
         report(name, subset, bins, args.rows)
