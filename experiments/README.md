@@ -220,6 +220,40 @@ for 1, 4 and 5, minimum absolute correlation, largest absolute rival
 and span in milliseconds. Use `--file` only for individual checks.
 Rotations are informative only with at least two eligible series.
 
+## Pacific arrival test
+
+[Plan](pacific-arrival-plan.md) · [analysis](pacific_arrival.py) · [results](../theories/current/pacific-arrival.md).
+Use [S08](../SOURCES.md#s08-hawaiian-array). Set `D` to an empty
+directory outside this checkout. The sample uses about 5.2 GiB.
+Python 3.14.8, libsndfile 1.2.2. The script checks the FLAC hashes.
+
+```sh
+python3 -m venv "$D/pacific-env"
+P="$D/pacific-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+while read -r hash file; do
+  curl -fLsS "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${file%%_*}_FLAC/$file" -o "$D/$file" || exit 1
+done < experiments/pacific-arrival.sha256
+"$P" -I experiments/pacific_arrival.py "$D" --details
+"$P" -I experiments/pacific_arrival.py "$D" --transfer --details
+"$P" -I experiments/pacific_arrival.py "$D" --extra --details
+"$P" -I experiments/pacific_arrival.py "$D" --reverse --details
+"$P" -I experiments/pacific_arrival.py "$D" --reverse --transfer --details
+```
+
+For manual sample auditing, look up species 46 in Species_Lookup,
+match the planned detections in 1705_OdontoceteDetections and
+1706_OdontocetesDetections to the respective VisualSightings and
+Array sheets in the [workbook](../SOURCES.md#s08-hawaiian-array).
+No manual click labels needed. Times in trial rows are 100 kHz ticks
+from file start. Columns give file, condition, A and B path IDs,
+latest A and B, median gap of B, projected B minus projected A,
+last B gap, observed gap, possible masking, then alternative
+separation and observed gap at the opposite end of the array.
+Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
+after shifting, 26/30 wider forecasts scored. Zero pairs on the other
+dates or with reversed channels.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
