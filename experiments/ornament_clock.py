@@ -15,7 +15,7 @@ S = 10_000_000
 DEV = "106a 114b 119a 078a 085a 090a".split()
 LATER = "091b 097a 100b 115b 133b 134a".split()
 S01 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
-S05 = "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e7eda8c116e399372f1e5b7"
+S05 = 'a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7'
 
 
 @dataclass(frozen=True)
