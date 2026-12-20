@@ -93,6 +93,26 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Fourth click by clan
+
+[Plan](clan-four-plan.md) · [Report](../theories/current/fourth-by-clan.md) · [Credit](../SOURCES.md#use-log)
+
+Use Python 3.12.10 from the repository root. No manual relabeling.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS "https://osf.io/download/9hwmj/?version=2" -o "$D/pacific.csv"
+python3 -I experiments/clan_four.py "$D/pacific.csv" "$D/dialogues.csv" --rows
+```
+
+PALI 3/7 vs 1 expected. No other clan qualified. Zero matched wearer returns.
+
+Each sharp row gives its day, CSV row, prior and target wearer
+rows (zero in the Pacific), observed value and its peer rows and values.
+The final lines are the [post hoc no-reuse check](clan-four-challenge.md).
+The archive label #N/A is unassigned. No locations are printed.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

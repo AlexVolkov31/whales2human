@@ -4,7 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import accumulate
+from itertools import accumulate, product
 from math import log
 from pathlib import Path
 from statistics import mean
@@ -169,6 +169,31 @@ def evaluate(label, cases, details, rotate=False):
             print("date effects", {d: (len(effects[d]), round(v, 5)) for d, v in z.items()})
 
 
+def no_reuse(cases):
+    """Post hoc challenge on PALI only. Each tiny date is solved exhaustively."""
+    by_day = defaultdict(list)
+    for c in cases:
+        if c.clan == "PALI":
+            by_day[c.date].append(c)
+    for date, group in sorted(by_day.items()):
+        sharp = [a for a in group if a.sharp()]
+        if not sharp:
+            continue
+        possible = [[None]+[b for b in group if not b.sharp() and a.compatible(b)] for a in sharp]
+        solutions = []
+        for assignment in product(*possible):
+            pairs = [(a, b) for a, b in zip(sharp, assignment) if b is not None]
+            if len({b.row for _, b in pairs}) != len(pairs):
+                continue
+            solutions.append((-len(pairs), sum(a.distance(b) for a, b in pairs),
+                              [(a.row, b.row) for a, b in sorted(pairs, key=lambda p: p[0].row)],
+                              sum(a.value-b.value for a, b in pairs)))
+        n, _, pairs, diff = min(solutions)
+        extremes = [v for k, _, _, v in solutions if k == n]
+        lost = sorted({a.row for a in sharp} - {i for i, _ in pairs})
+        print("Single", date, pairs, "lost", lost, "excess", diff, "range", min(extremes), max(extremes))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("pacific", type=Path)
@@ -180,6 +205,7 @@ def main():
     for name in names:
         evaluate(name, [c for c in cases if c.clan == name], args.rows, True)
     evaluate("return", returns(args.dialogues), args.rows)
+    no_reuse(cases)
 
 
 if __name__ == "__main__":
