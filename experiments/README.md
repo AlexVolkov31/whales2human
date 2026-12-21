@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T03 · One pair separates next-voice counts after closing gaps
+
+[Plan](floor-after-gap-plan.md) · [Method](floor_after_gap.py) · [Results](../theories/current/floor-after-gap.md) · @AlexVolkov31 · [#510](https://github.com/DenisSergeevitch/whales2human/pull/510)
+
+Python 3.12 standard library. Use the [S01 dialogue CSV](inputs.sha256) and [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment). Both hashes are checked. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/floor_after_gap.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+3/15 vs 2/15 on four dates. The only discordance is 1760 vs 1701. Equal-date gain +12.5 points, one-sided p = .50. Inconclusive. Seek more discordant pairs on independent recordings.
