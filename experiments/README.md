@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T03 · Only three of 15 matched closing gaps separate the next-voice waits
+
+[Plan](closing-entry-plan.md) · [Method](closing_entry.py) · [Results](../theories/current/closing-entry.md) · @AlexVolkov31 · [#501](https://github.com/DenisSergeevitch/whales2human/pull/501)
+
+Python 3.12 standard library. Use the [S01 and S02 versions](inputs.sha256) and the exact [S19A CSV](../SOURCES.md#s19a-retagged-deployment). The script checks all hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/closing_entry.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+15 pairs on four dates. Wait fell by 0.143 s with equal dates, p = .25. Twelve pairs hit both caps. PALI advance 16/48 vs 38/48. Inconclusive. Seek blind boundaries with continuous coverage and separate callers.
